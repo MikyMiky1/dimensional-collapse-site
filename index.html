@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>Dimensional Collapse – Shift Reality, Slay Gods, Lose Limbs</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind custom configuration (extend theme, but keep simple) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Inter', 'sans-serif'],
+            'mono': ['Space Mono', 'monospace'],
+          },
+          animation: {
+            'glitch': 'glitch 0.3s infinite alternate',
+          },
+          keyframes: {
+            glitch: {
+              '0%': { transform: 'translate(0)', filter: 'hue-rotate(0deg)' },
+              '20%': { transform: 'translate(-2px, 1px)', filter: 'hue-rotate(45deg)' },
+              '40%': { transform: 'translate(2px, -1px)', filter: 'hue-rotate(-20deg)' },
+              '60%': { transform: 'translate(-1px, 0)', filter: 'hue-rotate(15deg)' },
+              '80%': { transform: 'translate(1px, -1px)', filter: 'hue-rotate(-10deg)' },
+              '100%': { transform: 'translate(0)', filter: 'hue-rotate(0deg)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* custom critical styles that Tailwind cannot fully replace (body complex bg, flip 3D, glitch animation class) */
+    body {
+      background-color: #07090e;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255,68,170,0.06) 0%, transparent 35%),
+        radial-gradient(circle at 90% 70%, rgba(0,240,255,0.06) 0%, transparent 40%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.01) 0px, rgba(255,255,255,0.01) 2px, transparent 2px, transparent 8px);
+      font-family: 'Inter', sans-serif;
+    }
+    /* flip card 3D styles */
+    .flip-card {
+      background: transparent;
+      width: 100%;
+      height: 220px;
+      perspective: 1500px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+      border-radius: 20px;
+    }
+    .flip-card:hover .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: rgba(12, 16, 24, 0.95);
+      border: 1px solid #3a3e5a;
+      box-shadow: 0 10px 20px -8px black;
+    }
+    .flip-back {
+      background: #0f1320;
+      transform: rotateY(180deg);
+      border-left: 6px solid #ff44aa;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    /* glitch hover class (applies animation) */
+    .glitch-on-hover:hover {
+      animation: glitch 0.3s infinite alternate;
+    }
+    @keyframes glitch {
+      0% { transform: translate(0); filter: hue-rotate(0deg); }
+      20% { transform: translate(-2px, 1px); filter: hue-rotate(45deg); }
+      40% { transform: translate(2px, -1px); filter: hue-rotate(-20deg); }
+      60% { transform: translate(-1px, 0); filter: hue-rotate(15deg); }
+      80% { transform: translate(1px, -1px); filter: hue-rotate(-10deg); }
+      100% { transform: translate(0); filter: hue-rotate(0deg); }
+    }
+    /* custom scrollbar (optional) */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0c12; }
+    ::-webkit-scrollbar-thumb { background: #ff44aa; border-radius: 8px; }
+  </style>
+</head>
+<body class="text-[#edf2fb] antialiased">
+
+  <!-- main container: max-width 1400px like original -->
+  <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+    
+    <!-- NAVIGATION -->
+    <nav class="flex justify-between items-center py-6 border-b border-white/5">
+      <div class="inline-flex items-baseline flex-wrap gap-x-1">
+        <span class="text-4xl font-extrabold bg-gradient-to-r from-[#ff44aa] to-[#00f0ff] bg-clip-text text-transparent">⟁ DIMENSIONAL COLLAPSE</span>
+        <h6 class="text-[#ff88cc] font-medium text-sm ml-2 mt-1 md:mt-0">by MikyMikx</h6>
+      </div>
+      <div class="flex gap-6 md:gap-8 text-[#b0bedb] font-medium">
+        <a href="#" class="hover:text-white transition">DIMENSIONS</a>
+        <a href="#" class="hover:text-white transition">ARSENAL</a>
+        <a href="#" class="hover:text-white transition">CHEMISTRY</a>
+        <a href="#" class="hover:text-white transition">PERKS</a>
+        <a href="#" class="hover:text-white transition">4D</a>
+        <a href="lore.html" class="text-[#ff44aa] hover:text-white transition font-semibold">THE LORE</a>
+      </div>
+    </nav>
+
+    <!-- HERO with SHIFT SAMPLER -->
+    <header class="grid md:grid-cols-2 gap-12 items-center py-12 md:py-20">
+      <div>
+        <h1 class="text-5xl md:text-7xl font-extrabold leading-[1.1] bg-gradient-to-r from-white via-[#ff44aa] to-[#00f0ff] bg-clip-text text-transparent">REALITY IS A WEAPON.<br>SHIFT IT.</h1>
+        <p class="text-xl md:text-2xl my-5 text-[#d0daff] font-semibold">2D // 3D // 4D · CHEMISTRY · LIMB LOSS · 20 PERKS · NEW GODS</p>
+        <p class="text-[#b3c6e7] text-lg max-w-lg border-l-6 border-l-[#ff44aa] pl-5">A roguelite where every tap rewrites physics, every limb lost is a scar you carry, and every god you slay grants a new way to fight.</p>
+        
+        <!-- SHIFT SAMPLER – glitch hover effect -->
+        <div class="inline-flex items-center gap-3 bg-black/60 backdrop-blur-md px-6 py-3 rounded-full border border-[#ff44aa] font-bold transition-all duration-200 cursor-pointer mt-6 hover:border-[#00f0ff] hover:bg-[#141e32]/80 glitch-on-hover">
+          <i class="fas fa-arrows-alt-h text-[#ff44aa]"></i> TAP TO SHIFT 
+          <span class="text-[#00f0ff]">◈</span>
+          <span class="text-xs opacity-80">(hover for sampler)</span>
+        </div>
+        <div class="flex flex-wrap gap-5 mt-8">
+          <a href="#" class="inline-block px-6 py-3 font-bold uppercase tracking-wider bg-gradient-to-br from-[#141824] to-[#0c0e14] border border-[#ff44aa] rounded text-white shadow-[0_0_15px_rgba(255,68,170,0.4)] hover:border-[#00f0ff] hover:shadow-[0_0_25px_#00f0ff] transition-all"><i class="fab fa-steam mr-2"></i> WISHLIST</a>
+          <a href="#" class="inline-block px-6 py-3 font-bold uppercase tracking-wider bg-gradient-to-br from-[#141824] to-[#0c0e14] border border-[#00f0ff] rounded text-white shadow-[0_0_15px_rgba(0,240,255,0.3)] hover:border-[#ff44aa] hover:shadow-[0_0_25px_#ff44aa] transition-all">4-YEAR ROADMAP</a>
+        </div>
+      </div>
+      <div class="bg-[radial-gradient(circle_at_30%_30%,#1e1a2a,#0a0c14)] backdrop-blur-sm border border-white/5 rounded-3xl p-8 shadow-2xl transition-all duration-300 hover:border-[#ff44aa] hover:shadow-[0_0_30px_rgba(255,68,170,0.3)]">
+        <span class="text-2xl font-bold bg-gradient-to-r from-[#ff44aa] to-[#00f0ff] bg-clip-text text-transparent">CRAFT. ADAPT. SURVIVE.</span>
+        <p class="mt-4 text-[#ccdaf0]">6 weapons · 6 spells · 20 perks · 4D time · Alchemy · Limb hunting · Mythic moves · Dimensional remnants · Shift aspects · And a god to replace.</p>
+        <div class="font-mono text-xs text-[#8895b0] border-t border-dashed border-[#3a4055] pt-3 mt-3"><i class="fas fa-quote-left mr-1"></i> INSPIRED BY: Ghost of Tsushima (stance switch), Noita (chemistry), Fear & Hunger (limb loss, gods), Hades 2 (perks, progression), Dark Souls (tragic lore)</div>
+      </div>
+    </header>
+
+    <!-- DIMENSIONAL SHIFT CORE -->
+    <section class="my-20 md:my-28">
+      <div class="flex flex-wrap items-baseline gap-2 border-b-4 border-[#00f0ff] inline-block pb-2">
+        <h2 class="text-4xl font-bold bg-gradient-to-r from-white via-[#ff44aa] to-[#00f0ff] bg-clip-text text-transparent">⟁ DIMENSIONAL SHIFT</h2>
+        <h6 class="text-[#ff88cc] font-medium text-sm ml-2">by MikyMikx</h6>
+      </div>
+      <p class="text-[#b3c6e7] text-xl max-w-3xl my-5">Tap to toggle. 1.5s enemy adaptation delay – your window of advantage. Camera, physics, and rules transform.</p>
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- 2D CARD -->
+        <div class="bg-white/5 backdrop-blur-md border border-white/5 rounded-3xl p-6 md:p-8 shadow-2xl transition-all hover:border-[#ff44aa] hover:shadow-[0_0_30px_rgba(255,68,170,0.2)] border-t-6 border-t-[#ff44aa]">
+          <h3 class="text-[#ff44aa] text-2xl font-bold"><i class="fas fa-square mr-2"></i> 2D – FLAT MEMORY</h3>
+          <ul class="mt-4 space-y-2 list-none">
+            <li><i class="fas fa-arrow-right text-[#ff44aa] mr-2"></i> Orthographic camera, side view, Y-lock</li>
+            <li><i class="fas fa-arrow-right text-[#ff44aa] mr-2"></i> Katana deflects projectiles (heal below 50%)</li>
+            <li><i class="fas fa-arrow-right text-[#ff44aa] mr-2"></i> Shotgun → armor-piercing slug</li>
+            <li><i class="fas fa-arrow-right text-[#ff44aa] mr-2"></i> Sniper → infinite pierce railgun</li>
+            <li><i class="fas fa-arrow-right text-[#ff44aa] mr-2"></i> Enemies grounded, new attack patterns</li>
+          </ul>
+          <div class="font-mono text-[10px] text-[#8895b0] mt-5 pt-2 border-t border-white/10">INSPIRED BY: Ghost of Tsushima (stance switch), Sekiro (deflect), Fear & Hunger (limb vulnerability)</div>
+        </div>
+        <!-- 3D CARD -->
+        <div class="bg-white/5 backdrop-blur-md border border-white/5 rounded-3xl p-6 md:p-8 shadow-2xl transition-all hover:border-[#00f0ff] hover:shadow-[0_0_30px_rgba(0,240,255,0.2)] border-t-6 border-t-[#00f0ff]">
+          <h3 class="text-[#00f0ff] text-2xl font-bold"><i class="fas fa-cube mr-2"></i> 3D – DEPTH WOUND</h3>
+          <ul class="mt-4 space-y-2 list-none">
+            <li><i class="fas fa-arrow-right text-[#00f0ff] mr-2"></i> Perspective camera, over‑shoulder</li>
+            <li><i class="fas fa-arrow-right text-[#00f0ff] mr-2"></i> Katana → charged heavy, guard break</li>
+            <li><i class="fas fa-arrow-right text-[#00f0ff] mr-2"></i> Shotgun → spread, knockback, limb shredding</li>
+            <li><i class="fas fa-arrow-right text-[#00f0ff] mr-2"></i> Sniper → zoom, precision weakpoint</li>
+            <li><i class="fas fa-arrow-right text-[#00f0ff] mr-2"></i> Enemies fly, climb, use verticality</li>
+          </ul>
+          <div class="font-mono text-[10px] text-[#8895b0] mt-5 pt-2 border-t border-white/10">INSPIRED BY: Dark Souls (weight), The Last of Us 2 (limb damage), Risk of Rain (3D chaos)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEAPONS OF TWO WORLDS (6 weapons) -->
+    <section class="my-20">
+      <h2 class="text-4xl font-bold bg-gradient-to-r from-white via-[#ff44aa] to-[#00f0ff] bg-clip-text text-transparent border-b-4 border-[#00f0ff] inline-block pb-2">⚔️ WEAPONS OF TWO WORLDS</h2>
+      <p class="text-[#b3c6e7] text-xl max-w-3xl my-5">Six instruments, each with distinct 2D/3D profiles and unlockable mythic moves from legendary hunts.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <!-- Weapon card 1 -->
+        <div class="bg-[#0a0d14] border border-[#2a2e42] rounded-2xl p-5 transition hover:border-[#ff44aa] hover:shadow-lg">
+          <div class="flex justify-between items-center flex-wrap"><span class="text-2xl font-bold">KATANA</span> <span><span class="inline-block text-[10px] font-bold uppercase bg-[#ff44aa22] border border-[#ff44aa] text-[#ffb6e1] rounded-full px-2 py-0.5 mx-0.5">deflect</span><span class="inline-block text-[10px] font-bold uppercase bg-[#00f0ff22] border border-[#00f0ff] text-[#b3f0ff] rounded-full px-2 py-0.5">charge</span></span></div>
+          <p class="text-[#ccdaf0] my-3">2D: perfect deflect, heal. 3D: charged thrust, posture break.</p>
+          <p><span class="text-[#ffb347]">Mythic:</span> Dimension Slash (2D rift)</p>
+          <div class="font-mono text-[10px] text-[#8895b0] mt-3 pt-1">Ghost / Sekiro</div>
+        </div>
+        <div class="bg-[#0a0d14] border border-[#2a2e42] rounded-2xl p-5 transition hover:border-[#ff44aa]">
+          <div class="flex justify-between"><span class="text-2xl font-bold">SHOTGUN</span> <span><span class="inline-block text-[10px] font-bold uppercase bg-[#ff44aa22] border border-[#ff44aa] text-[#ffb6e1] rounded-full px-2 py-0.5">slug</span><span class="inline-block text-[10px] font-bold uppercase bg-[#00f0ff22] border border-[#00f0ff] text-[#b3f0ff] rounded-full px-2 py-0.5">spread</span></span></div>
+          <p class="text-[#ccdaf0] my-3">2D: armor-piercing slug, ricochet. 3D: cone, limb dismemberment.</p>
+          <p><span class="text-[#ffb347]">Mythic:</span> Ricochet Stance</p>
+          <div class="font-mono text-[10px] text-[#8895b0] mt-3">DOOM, Fear & Hunger</div>
+        </div>
+        <div class="bg-[#0a0d14] border border-[#2a2e42] rounded-2xl p-5 transition hover:border-[#ff44aa]">
+          <div class="flex justify-between"><span class="text-2xl font-bold">SNIPER</span> <span><span class="inline-block text-[10px] font-bold uppercase bg-[#ff44aa22] border border-[#ff44aa] text-[#ffb6e1] rounded-full px-2 py-0.5">railgun</span><span class="inline-block text-[10px] font-bold uppercase bg-[#00f0ff22] border border-[#00f0ff] text-[#b3f0ff] rounded-full px-2 py-0.5">scope</span></span></div>
+          <p class="text-[#ccdaf0] my-3">2D: infinite wall-pierce. 3D: zoom, headshot.</p>
+          <p><span class="text-[#ffb347]">Mythic:</span> Ghost Eye</p>
+          <div class="font-mono text-[10px] text-[#8895b0] mt-3">Half-Life, Sniper Elite</div>
+        </div>
+        <div class="bg-[#0a0d14] border border-[#2a2e42] rounded-2xl p-5 transition hover:border-[#ff44aa]">
+          <div class="flex justify-between"><span class="text-2xl font-bold">SLEDGE</span> <span><span class="inline-block text-[10px] font-bold uppercase bg-[#ff44aa22] border border-[#ff44aa] text-[#ffb6e1] rounded-full px-2 py-0.5">arc</span><span class="inline-block text-[10px] font-bold uppercase bg-[#00f0ff22] border border-[#00f0ff] text-[#b3f0ff] rounded-full px-2 py-0.5">slam</span></span></div>
+          <p class="text-[#ccdaf0] my-3">2D: wide arc, stun. 3D: overhead slam, armor break, shockwave.</p>
+          <p><span class="text-[#ffb347]">Mythic:</span> Crater Slam</p>
+          <div class="font-mono text-[10px] text-[#8895b0] mt-3">Dark Souls, Monster Hunter</div>
+        </div>
+        <div class="bg-[#0a0d14] border border-[#2a2e42] rounded-2xl p-5 transition hover:border-[#ff44aa]">
+          <div class="flex justify-between"><span class="text-2xl font-bold">BOOK OF MAGIC</span> <span><span class="inline-block text-[10px] font-bold uppercase bg-[#ff44aa22] border border-[#ff44aa] text-[#ffb6e1] rounded-full px-2 py-0.5">scroll</span><span class="inline-block text-[10px] font-bold uppercase bg-[#00f0ff22] border border-[#00f0ff] text-[#b3f0ff] rounded-full px-2 py-0.5">grimoire</span></span></div>
+          <p class="text-[#ccdaf0] my-3">2D: piercing line, ground seal. 3D: homing bolts, AoE burst.</p>
+          <p><span class="text-[#ffb347]">Mythic:</span> Void Attunement</p>
+          <div class="font-mono text-[10px] text-[#8895b0] mt-3">Hades 2, Noita</div>
+        </div>
+        <div class="bg-[#0a0d14] border border-[#2a2e42] rounded-2xl p-5 transition hover:border-[#ff44aa]">
+          <div class="flex justify-between"><span class="text-2xl font-bold">MINIGUN</span> <span><span class="inline-block text-[10px] font-bold uppercase bg-[#ff44aa22] border border-[#ff44aa] text-[#ffb6e1] rounded-full px-2 py-0.5">laser</span><span class="inline-block text-[10px] font-bold uppercase bg-[#00f0ff22] border border-[#00f0ff] text-[#b3f0ff] rounded-full px-2 py-0.5">spool</span></span></div>
+          <p class="text-[#ccdaf0] my-3">RARE POWER WEAPON. 2D: perfect beam. 3D: suppression spread. 200-300 rounds.</p>
+          <p><span class="text-[#ffb347]">Mythic:</span> Overheat Core</p>
+          <div class="font-mono text-[10px] text-[#8895b0] mt-3">DOOM, Risk of Rain 2</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHEMISTRY (NOITA‑DNA) + SPELLS -->
+    <section class="my-20">
+      <h2 class="text-4xl font-bold bg-gradient-to-r from-white via-[#ff44aa] to-[#00f0ff] bg-clip-text text-transparent border-b-4 border-[#00f0ff] inline-block pb-2">🧪 NOITA‑DNA: ALCHEMY & CHAOS</h2>
+      <p class="text-[#b3c6e7] text-xl max-w-3xl my-5">Systemic material interactions – fire, oil, void essence, blood – with dimensional catalysts. Every barrel, every puddle is a tactical opportunity.</p>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-white/5 backdrop-blur-md border border-white/5 rounded-3xl p-6 hover:border-[#ff44aa] transition"><i class="fas fa-fire text-[#ff8844] text-3xl"></i><h3 class="text-xl font-bold mt-3">ELEMENTAL REACTIONS</h3><ul class="list-none space-y-1 mt-2"><li><span class="text-[#ffaa66]">● Oil</span> – ignites, spreads faster in 2D</li><li><span class="text-[#66aaff]">● Water</span> – washes status, conducts in 3D</li><li><span class="text-[#ff4444]">● Blood</span> – enrages enemies, pools in 3D, splatters in 2D</li><li><span class="text-[#cc88ff]">● Void Essence</span> – shift detonates, teleports</li></ul><div class="font-mono text-[10px] text-[#8895b0] mt-4">Noita, Rain World</div></div>
+        <div class="bg-white/5 backdrop-blur-md border border-white/5 rounded-3xl p-6 hover:border-[#ff44aa] transition"><i class="fas fa-flask text-[#7ee081] text-3xl"></i><h3 class="text-xl font-bold mt-3">DIMENSIONAL CATALYSTS</h3><p>Shift near void crystal → explosion + teleport. Oil + fire + shift = dimensional friction ignition. Enemies kick barrels. You can drown in 2D water if prone.</p><p class="mt-3 bg-[#1a2a1a]/40 p-2 rounded-lg text-sm"><strong>SCENARIO:</strong> 2D corridor, oil line spreads from barrel, you shift to 3D – oil ignites, fire climbs walls, Depth Widow drops from ceiling into flame.</p></div>
+        <div class="bg-white/5 backdrop-blur-md border border-white/5 rounded-3xl p-6 hover:border-[#ff44aa] transition"><i class="fas fa-magic text-[#aa88ff] text-3xl"></i><h3 class="text-xl font-bold mt-3">SIX BOLTS / SPELLS</h3><p><span class="text-[#ff44aa]">Cinderbolt</span> – 3D: explosion / 2D: piercing fire line</p><p><span class="text-[#00f0ff]">Frostshard</span> – 3D: slow field / 2D: freeze</p><p><span class="text-[#aa88ff]">Voidpin</span> – 3D: pull / 2D: stagger</p><p><span class="text-[#e31b23]">Echoblast</span> – 3D: AOE knockback / 2D: reflect</p><p><span class="text-[#b280ff]">Bloodspike</span> – 3D: lifesteal / 2D: hemorrhage</p><p><span class="text-[#ffd966]">Timeslip</span> – 3D: slow enemy / 2D: self haste</p><div class="font-mono text-[10px] text-[#8895b0] mt-3">Hades 2, Noita, Magicka</div></div>
+      </div>
+    </section>
+
+    <!-- LIMB LOSS SECTION -->
+    <section class="my-20 grid md:grid-cols-[1.4fr_1fr] gap-10">
+      <div>
+        <h2 class="text-4xl font-bold bg-gradient-to-r from-white via-[#ff44aa] to-[#00f0ff] bg-clip-text text-transparent border-b-4 border-[#e31b23] inline-block pb-2">🩸 PERMANENT CONSEQUENCE</h2>
+        <p class="text-xl my-4">Target limbs with precision. Every lost limb changes the fight – for you and for them.</p>
+        <div class="bg-[#1a0f1a] p-6 rounded-2xl"><span class="text-[#e31b23] font-extrabold">SCENE: THE HALL OF SEVERED ARMS</span><p class="mt-2">You enter a 3D cathedral. Two Depth Widows on ceiling. Shotgun spread shreds a leg – the widow falls, now crawls, spitting web from the floor. You shift to 2D, katana deflects a web, heals. Second widow charges; you aim for its arm – it bursts, it can no longer cling. It falls. You walk away with one lung bleeding. No syringe left. You survive.</p></div>
+        <div class="flex flex-wrap gap-5 mt-6"><div class="bg-[#0f1a1a] p-4 rounded-xl flex-1"><span class="text-[#e31b23] font-bold">PLAYER LIMB LOSS</span><p class="text-sm mt-1">• Arm: -30% melee, slower reload<br>• Leg: -40% speed, no sprint<br>• Both legs: crawl<br>• Tourniquet stops bleed (meta)</p></div><div class="bg-[#1a1a0f] p-4 rounded-xl flex-1"><span class="text-[#e31b23] font-bold">ENEMY DISMEMBERMENT</span><p class="text-sm mt-1">• Arm lost: reduced attacks<br>• Leg lost: crawls, new patterns<br>• Head lost: blind rage<br>• Wing lost: grounded</p></div></div>
+        <div class="font-mono text-xs text-[#8895b0] mt-5">INSPIRED BY: Fear & Hunger (permanent maiming), The Last of Us 2 (gore physics), Dark Souls (no regen)</div>
+      </div>
+      <div class="bg-[#130c14] border border-[#8a2f2f] rounded-3xl p-6 backdrop-blur-sm text-center"><i class="fas fa-tint text-[#e31b23] text-5xl"></i><p class="text-xl font-bold mt-3">"I lost my arm to the Depth Widow. Finished the run with a one‑handed katana. Never felt more alive."</p></div>
+    </section>
+
+    <!-- 4D TIME SECTION -->
+    <section class="my-24">
+      <h2 class="text-4xl font-bold bg-gradient-to-r from-white via-[#ff44aa] to-[#00f0ff] bg-clip-text text-transparent border-b-4 border-[#aa88ff] inline-block pb-2">⏳ 4D: TIME AS THE FOURTH AXIS</h2>
+      <p class="text-[#b3c6e7] text-xl max-w-3xl my-5">New Game Plus. You have slain the New God. Its corpse becomes the Fourth Axis. You perceive time.</p>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-white/5 backdrop-blur-md border border-white/5 rounded-3xl p-6 border-t-6 border-t-[#aa88ff]"><h3 class="text-[#aa88ff] text-2xl font-bold"><i class="fas fa-hourglass-half"></i> 4D PERCEPTION</h3><ul class="list-none mt-3 space-y-2"><li><i class="fas fa-arrow-right text-[#aa88ff]"></i> Hold shift: see enemy ghost trails (1.5 sec future)</li><li><i class="fas fa-arrow-right text-[#aa88ff]"></i> Pre‑deflect: parry before projectile fires</li><li><i class="fas fa-arrow-right text-[#aa88ff]"></i> Time dilation for enemies only</li></ul><div class="font-mono text-[10px] text-[#8895b0] mt-4">Superhot, Aperture Tag, 4D concept literature</div></div>
+        <div class="bg-white/5 backdrop-blur-md border border-white/5 rounded-3xl p-6"><h3 class="text-[#aa88ff] text-2xl font-bold">🌀 THE TIMELESS WYRM</h3><p>NG+ legendary hunt. Defeat it to unlock <strong>Ghost Eye</strong> – see enemy future position permanently.</p><p class="mt-3">No spatial 4D. Only the tragedy of foresight.</p></div>
+      </div>
+    </section>
+
+    <!-- 20 FLIP PERKS (hover to flip) -->
+    <section class="my-20">
+      <h2 class="text-4xl font-bold bg-gradient-to-r from-white via-[#ff44aa] to-[#00f0ff] bg-clip-text text-transparent border-b-4 border-[#00f0ff] inline-block pb-2">✨ 20 DIMENSIONAL PERKS</h2>
+      <p class="text-[#b3c6e7] text-xl max-w-3xl my-5">Found in chests, elites, Each modifies your build – no raw damage, Hover to flip.</p>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
+        <!-- 20 perks identical content from original -->
+        <div class="flip-card"><div class="flip-inner"><div class="flip-front"><span class="perk-name text-[#ff44aa] font-extrabold text-lg">Edge Alignment     </span><p class="text-[#ff44aa] text-sm">2D</p></div><div class="flip-back">Katana deflect window +0.1s. <br>⚔️ Ghost of Tsushima</div></div></div>
+        <div class="flip-card"><div class="flip-inner"><div class="flip-front"><span class="perk-name text-[#ff44aa] font-extrabold text-lg">Slug Momentum      </span><p class="text-[#ff44aa] text-sm">2D</p></div><div class="flip-back">Shotgun slug ricochets once. <br>🎯 Noita</div></div></div>
+        <div class="flip-card"><div class="flip-inner"><div class="flip-front"><span class="perk-name text-[#00f0ff] font-extrabold text-lg">Hammer Echo        </span><p class="text-[#00f0ff] text-sm">3D</p></div><div class="flip-back">Sledgehammer slam creates shockwave. <br>💥 Dark Souls</div></div></div>
+        <div class="flip-card"><div class="flip-inner"><div class="flip-front"><span class="perk-name text-[#aa88ff] font-extrabold text-lg">Phase Walker       </span><p class="text-[#aa88ff] text-sm">shift</p></div><div class="flip-back">Shifting leaves a 0.5s decoy. <br>👻 Hades 2</div></div></div>
+        <div class="flip-card"><div class="flip-inner"><div class="flip-front"><span class="perk-name text-[#e31b23] font-extrabold text-lg">Bloodfuel          </span><p class="text-[#e31b23] text-sm">heal</p></div><div class="flip-back">Deflect heal works up to 75% HP. <br>🩸 Fear & Hunger</div></div></div>
+        <div class="flip-card"><div class="flip-inner"><div class="flip-front"><span class="perk-name text-[#cc88ff] font-extrabold text-lg">Void Attunement    </span><p class="text-[#cc88ff] text-sm">void</p></div><div class="flip-back">Void crystal explosions larger. <br>🌀 Noita</div></div></div>
+        <div class="flip-card"><div class="flip-inner"><div class="flip-front"><span class="perk-name text-[#ff8844] font-extrabold text-lg">Cinder Cloak       </span><p class="text-[#ff8844] text-sm">fire</p></div><div class="flip-back">Fire damage = 3s +20% speed. <br>🔥 Noita</div></div></div>
+        <div class="flip-card"><div class="flip-inner"><div class="flip-front"><span class="perk-name text-[#ff44aa] font-extrabold text-lg">Ricochet Mind      </span><p class="text-[#ff44aa] text-sm">2D</p></div><div class="flip-back">Sniper railgun bounces to 2nd target. <br>🔫 Half-Life</div></div></div>
+        <div class="flip-card"><div class="flip-inner"><div class="flip-front"><span class="perk-name text-[#00f0ff] font-extrabold text-lg">Depth Charge       </span><p class="text-[#00f0ff] text-sm">3D</p></div><div class="flip-back">Sniper headshot creates slow field. <br>❄️ Hades 2</div></div></div>
+        <div class="flip-card"><div class="flip-inner"><div class="flip-front"><span class="perk-name text-[#ff44aa] font-extrabold text-lg">Flatling Friend    </span><p class="text-[#ff44aa] text-sm">remnant</p></div><div class="flip-back">2D remnant reveals traps. <br>🐀 Hades 2</div></div></div>
+        <div class="flip-card"><div class="flip-inner"><div class="flip-front"><span class="perk-name text-[#00f0ff] font-extrabold text-lg">Echo Guard         </span><p class="text-[#00f0ff] text-sm">remnant</p></div><div class="flip-back">3D remnant deflects 1 projectile/room. <br>🛡️ Hades 2</div></div></div>
+        <div class="flip-card"><div class="flip-inner"><div class="flip-front"><span class="perk-name text-[#aa88ff] font-extrabold text-lg">Timeslip Expert    </span><p class="text-[#aa88ff] text-sm">spell</p></div><div class="flip-back">Timeslip duration +1s. <br>⏳ Superhot</div></div></div>
+        <div class="flip-card"><div class="flip-inner"><div class="flip-front"><span class="perk-name text-[#e31b23] font-extrabold text-lg">Bloodspike Mastery </span><p class="text-[#e31b23] text-sm">spell</p></div><div class="flip-back">Bloodspike lifesteal +15%. <br>🩸 Fear & Hunger</div></div></div>
+        <div class="flip-card"><div class="flip-inner"><div class="flip-front"><span class="perk-name text-[#00f0ff] font-extrabold text-lg">Frostbite          </span><p class="text-[#00f0ff] text-sm">spell</p></div><div class="flip-back">Frostshard freeze lasts longer. <br>❄️ Hades 2</div></div></div>
+        <div class="flip-card"><div class="flip-inner"><div class="flip-front"><span class="perk-name text-[#ff8844] font-extrabold text-lg">Cinderburst        </span><p class="text-[#ff8844] text-sm">spell</p></div><div class="flip-back">Cinderbolt explosion radius +30%. <br>🔥 Noita</div></div></div>
+        <div class="flip-card"><div class="flip-inner"><div class="flip-front"><span class="perk-name text-[#cc88ff] font-extrabold text-lg">Voidpull           </span><p class="text-[#cc88ff] text-sm">spell</p></div><div class="flip-back">Voidpin pull strength increased. <br>🌀 Dark Souls</div></div></div>
+        <div class="flip-card"><div class="flip-inner"><div class="flip-front"><span class="perk-name text-[#aa88ff] font-extrabold text-lg">Echoblast Nova     </span><p class="text-[#aa88ff] text-sm">spell</p></div><div class="flip-back">Echoblast AOE knockback creates 2D/3D echo. <br>🎶 Noita</div></div></div>
+        <div class="flip-card"><div class="flip-inner"><div class="flip-front"><span class="perk-name text-[#ffb347] font-extrabold text-lg">Overcharged        </span><p class="text-[#ffb347] text-sm">minigun</p></div><div class="flip-back">Minigun beam pierces +1 enemy. <br>💥 DOOM</div></div></div>
+        <div class="flip-card"><div class="flip-inner"><div class="flip-front"><span class="perk-name text-[#00f0ff] font-extrabold text-lg">Mana Font          </span><p class="text-[#00f0ff] text-sm">book</p></div><div class="flip-back">Book mana regen +25%. <br>📖 Hades 2</div></div></div>
+        <div class="flip-card"><div class="flip-inner"><div class="flip-front"><span class="perk-name text-[#ffb347] font-extrabold text-lg">Last God           </span><p class="text-[#ffb347] text-sm">mythic</p></div><div class="flip-back">After death, one final shift. <br>👑 Fear & Hunger</div></div></div>
+      </div>
+    </section>
+
+    <!-- LORE SECTION -->
+    <section class="my-20 bg-gradient-to-br from-[#0e0c1a] to-[#06070c] rounded-3xl p-8 md:p-12">
+      <h2 class="text-4xl font-bold text-white border-b-4 border-[#ff44aa] inline-block pb-2">📖 THE COLLAPSE & THE NEW GOD</h2>
+      <p class="mt-6 text-[#b0bedb] max-w-3xl">The whole lore is written down: the survey, the story bible, the atlas room by room, every place described finely enough to draw, and the order the first district gets built in. <a href="lore.html" class="text-[#00f0ff] font-semibold hover:text-white">Read the book →</a></p>
+      <div class="grid md:grid-cols-2 gap-8 mt-8">
+        <div><p class="text-lg">The First God died. Depth entered existence. You are an Echo-Remnant – a warrior who died in the flat world, resurrected to sever the layers before reality folds inward.</p><p class="mt-4"><span class="text-[#ff44aa]">2D ruins</span> have no shadows, carvings of rectangular beasts. <span class="text-[#00f0ff]">3D cathedrals</span> have pillars, statues reaching upward in agony.</p><p class="mt-4 border-l-4 border-[#e31b23] pl-5"><strong>One ending.</strong> You become the New God of Perspective. Your name is scratched out on the grave. No choice. Only tragedy.</p></div>
+        <div class="bg-[#0a0c18] p-6 rounded-2xl"><i class="fas fa-brain text-[#ffb347] text-3xl"></i><h3 class="text-white text-xl font-bold mt-2">CREATIVITY & SKILL, NOT GRIND</h3><p class="mt-3">You cannot overlevel the Collapse. No dimensional stat upgrades. The only way to win is to master the shift, exploit the 1.5s window, aim for limbs, and read the alchemy. A skilled player can finish a run in under 40 minutes. A creative player will find ways to break the game – and we encourage it.</p><div class="font-mono text-xs text-[#8895b0] mt-5">INSPIRED BY: Fear & Hunger (knowledge is power), Sekiro (mastery over stats), Noita (emergent creativity)</div></div>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="my-20">
+      <h2 class="text-4xl font-bold bg-gradient-to-r from-white via-[#ff44aa] to-[#00f0ff] bg-clip-text text-transparent border-b-4 border-[#00f0ff] inline-block pb-2">🗓️ 4‑YEAR CRUSADE</h2>
+      <p class="text-[#b3c6e7] text-xl max-w-3xl my-5">From first line of code to gold master. A lean, ambitious timeline.</p>
+      <div class="flex flex-wrap gap-5">
+        <div class="bg-[#121624] p-6 rounded-xl flex-1 min-w-[180px]"><span class="text-[#ff44aa] font-bold text-xl">YEAR 1</span><br>Movement, 1 enemy, 1 weapon, no shift – vertical slice prototype.</div>
+        <div class="bg-[#121624] p-6 rounded-xl flex-1"><span class="text-[#ff44aa] font-bold text-xl">YEAR 2</span><br>Shift prototype, katana/shotgun, 3 enemies, core loop feel.</div>
+        <div class="bg-[#121624] p-6 rounded-xl flex-1"><span class="text-[#00f0ff] font-bold text-xl">YEAR 3</span><br>All 6 weapons, 6 spells, chemistry, limb loss, 10 perks, first legendary hunt. Public demo.</div>
+        <div class="bg-[#121624] p-6 rounded-xl flex-1"><span class="text-[#ffb347] font-bold text-xl">YEAR 4</span><br>20 perks, 4 legends, 4D NG+, 40+ rooms, hub, polish, release.</div>
+      </div>
+    </section>
+
+    <!-- FOOTER (commented but present) -->
+    <footer class="mt-20 py-8 border-t border-white/5 flex justify-between text-[#7d8aa5] text-sm">
+      <span>© 2025 Dimensional Collapse – MikyMikx</span>
+      <span>🔮 Reality awaits</span>
+    </footer>
+  </div>
+
+  <!-- FLOATING SHIFT BUTTON with glitch effect -->
+  <div class="fixed bottom-5 right-5 bg-black/70 backdrop-blur-sm px-6 py-3 rounded-full border border-[#ff44aa] text-white font-semibold transition-all duration-200 cursor-pointer z-50 glitch-on-hover flex items-center gap-2 hover:border-[#00f0ff] hover:bg-[#141e32]/80">
+    <i class="fas fa-arrows-alt-h text-[#ff44aa]"></i> TAP TO SHIFT
+  </div>
+<script>(function(){document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a'):null;if(!a)return;var h=a.getAttribute('href')||'';if(h.indexOf('http')===0){e.preventDefault();window.open(h,'_blank','noopener');}else if(h&&h.charAt(0)!=='#'){e.preventDefault();}},true);})();</script></body>
+</html>
