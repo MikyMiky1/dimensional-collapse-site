@@ -104,6 +104,11 @@
       nav { flex-direction: column; align-items: flex-start !important; gap: .4rem; }
       nav > div:last-child { flex-wrap: wrap; gap: .35rem .9rem !important; font-size: .95rem; }
     }
+
+    /* phones: the floating pill covers the buttons, the hero already has one */
+    @media (max-width: 680px) {
+      .fixed.bottom-5.right-5 { display: none !important; }
+    }
     /* custom scrollbar (optional) */
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #0a0c12; }
